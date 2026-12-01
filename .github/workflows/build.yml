@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Test
-    runs-on: [self-hosted, linux-small-amd64]
+    runs-on: [self-hosted, linux-medium-amd64]
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -21,7 +21,7 @@ jobs:
 
       - name: Install and run Sysbench
         run: |
-          sudo apt-get update
-          sudo apt-get install -y sysbench
+          apt-get update
+          apt-get install -y sysbench
           sysbench --version
           sysbench cpu --threads=1 --time=15 run
