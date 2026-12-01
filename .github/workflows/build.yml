@@ -19,7 +19,6 @@ jobs:
       - name: Execute some commands
         run: |
           uname -a
-          lsb_release -a
           lscpu
           free
           df
