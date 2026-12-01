@@ -16,12 +16,11 @@ jobs:
       - name: Say hello
         run: echo "Hello, world!"
 
-      - name: Show Docker file
-        run: cat Dockerfile
-
-      - name: Install and run Sysbench
+      - name: Execute some commands
         run: |
-          apt-get update
-          apt-get install -y sysbench
-          sysbench --version
-          sysbench cpu --threads=1 --time=15 run
+          uname -a
+          lsb_release -a
+          lscpu
+          free
+          df
+          ip a
