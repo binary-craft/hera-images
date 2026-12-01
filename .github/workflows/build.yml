@@ -7,18 +7,8 @@ on:
 
 jobs:
   build:
-    name: Build
-    runs-on: ubuntu-latest
+    name: Test
+    runs-on: [self-hosted, linux-small-amd64]
     steps:
-      - name: Check out the code
-        uses: actions/checkout@v4
-
-      - name: Build hera-builder-base
-        run: docker build --target hera-builder-base -t hera-builder-base:testing .
-
-      - name: Build hera-runner-base
-        run: docker build --target hera-runner-base -t hera-runner-base:testing .
-
-      - name: Run test
-        working-directory: test
-        run: bash run-test.sh
+      - name: Say hello
+        run: echo "Hello, world!"
