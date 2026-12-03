@@ -18,8 +18,8 @@ jobs:
 
       - name: Execute some commands
         run: |
-          uname -a
-          lscpu
-          free
-          df
-          ip a
+          if command -v uname >/dev/null 2>&1; then uname -a; fi
+          if command -v lscpu >/dev/null 2>&1; then lscpu; fi
+          if command -v free >/dev/null 2>&1; then free; fi
+          if command -v df >/dev/null 2>&1; then df; fi
+          if command -v ip >/dev/null 2>&1; then ip a; fi
