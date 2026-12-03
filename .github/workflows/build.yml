@@ -19,10 +19,28 @@ jobs:
       - name: Execute some commands
         run: |
           if command -v uname >/dev/null 2>&1; then uname -a; fi
+          echo "Host-visible CPU and memory"
           if command -v lscpu >/dev/null 2>&1; then lscpu; fi
           if command -v free >/dev/null 2>&1; then free; fi
           if [ -r /proc/meminfo ]; then cat /proc/meminfo; fi
           if command -v vmstat >/dev/null 2>&1; then vmstat -s; fi
+          echo "Container CPU and memory limits (cgroup)"
+          if command -v nproc >/dev/null 2>&1; then nproc; fi
+          for file in \
+            /sys/fs/cgroup/cpu.max \
+            /sys/fs/cgroup/cpuset.cpus.effective \
+            /sys/fs/cgroup/memory.max \
+            /sys/fs/cgroup/memory.current \
+            /sys/fs/cgroup/cpu/cpu.cfs_quota_us \
+            /sys/fs/cgroup/cpu/cpu.cfs_period_us \
+            /sys/fs/cgroup/cpuset/cpuset.cpus \
+            /sys/fs/cgroup/memory/memory.limit_in_bytes \
+            /sys/fs/cgroup/memory/memory.usage_in_bytes; do
+            if [ -r "$file" ]; then
+              printf '%s: ' "$file"
+              cat "$file"
+            fi
+          done
           if command -v df >/dev/null 2>&1; then df; fi
           if command -v ip >/dev/null 2>&1; then ip a; fi
           if command -v ifconfig >/dev/null 2>&1; then ifconfig -a; fi
