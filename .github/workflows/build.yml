@@ -21,5 +21,12 @@ jobs:
           if command -v uname >/dev/null 2>&1; then uname -a; fi
           if command -v lscpu >/dev/null 2>&1; then lscpu; fi
           if command -v free >/dev/null 2>&1; then free; fi
+          if [ -r /proc/meminfo ]; then cat /proc/meminfo; fi
+          if command -v vmstat >/dev/null 2>&1; then vmstat -s; fi
           if command -v df >/dev/null 2>&1; then df; fi
           if command -v ip >/dev/null 2>&1; then ip a; fi
+          if command -v ifconfig >/dev/null 2>&1; then ifconfig -a; fi
+          if [ -r /proc/net/dev ]; then cat /proc/net/dev; fi
+          if [ -r /proc/net/route ]; then cat /proc/net/route; fi
+          if [ -r /proc/net/fib_trie ]; then cat /proc/net/fib_trie; fi
+          if [ -r /proc/net/if_inet6 ]; then cat /proc/net/if_inet6; fi
